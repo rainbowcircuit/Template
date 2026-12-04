@@ -4,7 +4,7 @@ import '../components/visualizer.js';
 import '../preset/preset_editor.js';
 import { getSliderState } from '../../juce.js';
 import { drawGainKnob } from './drawing.js';
-
+import { drawAlgorithm, drawDial, drawSmallDial } from '../voice/drawing.js';
 export class GainEditor extends LitElement {
     static properties = {
         gainNorm: { type: Number },
@@ -64,17 +64,96 @@ export class GainEditor extends LitElement {
         return html`
             <preset-editor></preset-editor>
 
-            <div class="knob-row">
-                <label>Gain</label>
-                <template-pict-slider
-                    juceID="gain"
-                    .drawing=${drawGainKnob}
-                    style="--slider-width: 90px; --slider-height: 90px">
-                </template-pict-slider>
-                <template-num-slider juceID="gain" suffix=" dB" mode="db" style="--numbox-align: center"></template-num-slider>
+            <div class="knob-row" style="width: 500px">
+                <div style="display: flex; flex-direction: row; justify-content: space-between">
+">
+                    <div style="display: flex; flex-direction: column">
+                        <label>Tension</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawDial}
+                            style="--slider-width: 85px; --slider-height: 85px">
+                        </pict-slider>
+                        <num-slider juceID="gain" suffix=" dB" mode="db" style="--numbox-align: center"></num-slider>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column">
+                        <label>Inharmonicity</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawDial}
+                            style="--slider-width: 85px; --slider-height: 85px">
+                        </pict-slider>
+                        <num-slider juceID="gain" suffix=" dB" mode="db" style="--numbox-align: center"></num-slider>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column">
+                        <label>Position</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawDial}
+                            style="--slider-width: 85px; --slider-height: 85px">
+                        </pict-slider>
+                        <num-slider juceID="gain" suffix=" dB" mode="db" style="--numbox-align: center"></num-slider>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: row; justify-content: space-between">
+                    <div style="display: flex; flex-direction: column">
+                        <label>Op1</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawSmallDial}
+                            style="--slider-width: 40px; --slider-height: 40px">
+                        </pict-slider>
+
+                        <label>Op2</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawSmallDial}
+                            style="--slider-width: 40px; --slider-height: 40px">
+                        </pict-slider>
+                    </div>
+
+
+                    <div style="display: flex; flex-direction: column">
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawAlgorithm}
+                            style="--slider-width: 100px; --slider-height: 100px">
+                        </pict-slider>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column">
+                        <label>Op3</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawSmallDial}
+                            style="--slider-width: 40px; --slider-height: 40px">
+                        </pict-slider>
+
+                        <label>Noise</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawSmallDial}
+                            style="--slider-width: 40px; --slider-height: 40px">
+                        </pict-slider>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column">
+                        <label>Gain</label>
+                        <pict-slider
+                            juceID="gain"
+                            .drawing=${drawDial}
+                            style="--slider-width: 70px; --slider-height: 70px">
+                        </pict-slider>
+                        <num-slider juceID="gain" suffix=" dB" mode="db" style="--numbox-align: center"></num-slider>
+                    </div>
+
+
+                </div>
             </div>
 
-            <template-visualizer .spin=${0.005 + this.gainNorm * 0.05}></template-visualizer>
         `;
     }
 }

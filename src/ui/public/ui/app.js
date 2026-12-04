@@ -1,5 +1,6 @@
 import { LitElement, html, css } from 'lit';
 import './gain/gain_editor.js';
+import './patchbay/patchbay_editor.js'
 
 class App extends LitElement {
     static properties = {
@@ -17,8 +18,8 @@ class App extends LitElement {
 
         #window {
             display: flex;
-            width: 480px;
-            height: 240px;
+            width: 900px;
+            height: 450px;
             transform-origin: center center;
             justify-content: center;
             align-items: center;
@@ -54,6 +55,7 @@ class App extends LitElement {
         return html`
         <div id="window" style="transform: scale(${this.scale})">
             <gain-editor class="window"></gain-editor>
+            <patch-bay></patch-bay>
         </div>
         `
     }

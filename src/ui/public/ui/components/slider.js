@@ -2,7 +2,7 @@ import { LitElement, html, css, unsafeCSS } from 'lit';
 import { getSliderState } from '../../juce.js';
 import { HOVER_BRIGHTEN_FILTER } from '../shared/drawing.js';
 
-export class TemplateSliderBase extends LitElement {
+export class SliderBase extends LitElement {
     static properties = {
         sensitivity: { type: Number },
         fineFactor: { type: Number },
@@ -148,9 +148,9 @@ export class TemplateSliderBase extends LitElement {
 }
 
 
-export class TemplateNumSlider extends TemplateSliderBase {
+export class NumSlider extends SliderBase {
     static properties = {
-        ...TemplateSliderBase.properties,
+        ...SliderBase.properties,
         min: { type: Number },
         max: { type: Number },
         suffix: { type: String },
@@ -395,12 +395,12 @@ export class TemplateNumSlider extends TemplateSliderBase {
     }
 }
 
-customElements.define('template-num-slider', TemplateNumSlider);
+customElements.define('num-slider', NumSlider);
 
 
-export class TemplatePictSlider extends TemplateSliderBase {
+export class PictSlider extends SliderBase {
     static properties = {
-        ...TemplateSliderBase.properties,
+        ...SliderBase.properties,
         drawing: { type: Object },
         drawingAux: { type: Object },
     };
@@ -433,9 +433,6 @@ export class TemplatePictSlider extends TemplateSliderBase {
         this.canvas.addEventListener("mouseenter", () => { this.hovered = true; this.drawCanvas(); });
         this.canvas.addEventListener("mouseleave", () => { this.hovered = false; this.drawCanvas(); });
 
-        // display:none ancestors (hidden tabs) never get a layout box, so
-        // ResizeObserver won't fire until the tab is shown; size from computed
-        // style (a definite length, resolvable even while hidden) so it paints immediately.
         const dpr = window.devicePixelRatio || 1;
         const cs = getComputedStyle(this.canvas);
         this.w = parseFloat(cs.width) || this.canvas.clientWidth;
@@ -445,8 +442,6 @@ export class TemplatePictSlider extends TemplateSliderBase {
 
         this.resizeObserver = new ResizeObserver((entries) => {
             const { width, height } = entries[0].contentRect;
-            // display:none reports a 0x0 rect the moment observe() is called;
-            // ignore it so it doesn't clobber the computed-style sizing above.
             if (width === 0 || height === 0) return;
             const dpr = window.devicePixelRatio || 1;
 
@@ -499,4 +494,4 @@ export class TemplatePictSlider extends TemplateSliderBase {
     }
 }
 
-customElements.define('template-pict-slider', TemplatePictSlider);
+customElements.define('pict-slider', PictSlider);
