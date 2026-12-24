@@ -9,6 +9,9 @@ project(TemplatePlugin VERSION 0.1.0)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Lets editors (IntelliSense, clangd) see the real include paths and defines
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()

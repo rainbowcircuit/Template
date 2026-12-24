@@ -1658,5 +1658,6 @@ CMakeFiles/TemplatePlugin.dir/src/params/Parameters.cpp.o: \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/params/../plugin/../params/PresetLoader.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/params/../plugin/../dsp/Synth.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/params/../plugin/../dsp/Operator.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/params/../plugin/../dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/params/../plugin/../dsp/Sequencer.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/params/ParameterList.h

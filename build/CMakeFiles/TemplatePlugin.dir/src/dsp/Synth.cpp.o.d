@@ -1653,4 +1653,5 @@ CMakeFiles/TemplatePlugin.dir/src/dsp/Synth.cpp.o: \
   /Users/tmatsui1/GitHub/Motherly\ 2/build/_deps/juce-src/modules/juce_dsp/widgets/juce_Phaser.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/build/_deps/juce-src/modules/juce_dsp/widgets/juce_Chorus.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/build/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h \
-  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Envelope.h

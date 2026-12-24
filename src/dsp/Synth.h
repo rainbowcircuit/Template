@@ -1,6 +1,7 @@
 #pragma once
 #include <JuceHeader.h>
 #include "Operator.h"
+#include "Envelope.h"
 
 class SynthSound : public juce::SynthesiserSound
 {
@@ -22,9 +23,19 @@ public:
 
     void renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int startSample, int numSamples) override;
 
+    void processRouting();
+
 private:
-    Operator op;
-    juce::ADSR envelope;
-    juce::ADSR::Parameters envelopeParams { 0.005f, 0.1f, 0.8f, 0.2f };
+    std::array<Operator, 3> ops;
+    Envelope env;
+
+    int stepIndex;
+    std::array<float, 8> stepPitches, stepTones, stepBends, stepRepeats;
+    int mode0to1 = 0;
+    float pitch0to1 = 0.0f, tone0to1 = 0.0f, bend0to1 = 0.0f, repeat0to1 = 0.0f;
+
+    float tension0to1 = 0.5f, inharm0to1 = 0.5f, position0to1 = 0.5f;
+    float op1Lvl0to1 = 0.0f, op2Lvl0to1 = 0.0f, op3Lvl0to1 = 0.0f, noiseLvl0to1 = 0.0f, noiseFreq0to1 = 0.0f;
+
     float level = 0.0f;
 };

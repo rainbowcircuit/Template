@@ -118,7 +118,7 @@ TemplateAudioProcessorEditor::TemplateAudioProcessorEditor(TemplateAudioProcesso
         addAndMakeVisible(webViewDownloadLink);
     }
 
-    const int width = 480;
+    const int width = 600;
     setResizable(true, false);
     setResizeLimits((int)width * 0.75f, (int)width * 0.75f / 2, (int)width, (int)width / 2);
     getConstrainer()->setFixedAspectRatio(2);

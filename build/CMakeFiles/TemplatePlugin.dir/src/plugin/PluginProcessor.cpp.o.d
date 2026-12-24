@@ -1659,5 +1659,6 @@ CMakeFiles/TemplatePlugin.dir/src/plugin/PluginProcessor.cpp.o: \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/../params/PresetLoader.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/../dsp/Synth.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/../dsp/Operator.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/../dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/../dsp/Sequencer.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/plugin/PluginEditor.h

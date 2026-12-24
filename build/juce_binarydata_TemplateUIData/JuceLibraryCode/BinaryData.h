@@ -12,7 +12,7 @@ namespace TemplateUIData
     const int            index_htmlSize = 924;
 
     extern const char*   app_bundle_js;
-    const int            app_bundle_jsSize = 574776;
+    const int            app_bundle_jsSize = 614184;
 
     // Number of elements in the namedResourceList and originalFileNames arrays.
     const int namedResourceListSize = 2;

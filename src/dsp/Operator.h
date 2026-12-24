@@ -15,8 +15,12 @@ public:
         }
     }
 
-    float getInterpTable(float index) const {
-        // wrap into [0, tableSize) so the read always lands on a valid pair of samples
+    void reset(){
+        phase = 0.0f, feedback = 0.0f;
+    }
+
+    float getSineTable(float index) const {
+
         index = std::fmod(index, (float) tableSize);
         if (index < 0.0f) index += (float) tableSize;
 
@@ -27,11 +31,9 @@ public:
         return table[(size_t) indexA] + frac * (table[(size_t) indexB] - table[(size_t) indexA]);
     }
 
-    void setAttributes(float freqInHz, float amount, float rlsInMs)
+    void setFreqInHz(float freqInHz)
     {
         angle = (float) (freqInHz / sampleRate);
-        feedbackAmount = amount;
-        releaseMs = rlsInMs; // reserved for a future release envelope, unused for now
     }
 
     float process(float m){
@@ -44,7 +46,7 @@ public:
                 phase += angle + m;
                 phase -= std::floor(phase);
 
-                float sample = getInterpTable(phase * (float) tableSize);
+                float sample = getSineTable(phase * (float)tableSize);
                 y = std::tanh(sample * 4.0f); // to be changed lated
 
                 break;
@@ -54,7 +56,7 @@ public:
                 phase += angle + m + feedback * feedbackAmount;
                 phase -= std::floor(phase);
 
-                float sample = getInterpTable(phase * (float) tableSize);
+                float sample = getSineTable(phase * (float)tableSize);
                 sample = std::tanh(sample * 4.0f);
                 feedback = sample;
                 y = sample;

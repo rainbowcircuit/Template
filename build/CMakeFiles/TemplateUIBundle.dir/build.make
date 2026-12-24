@@ -83,6 +83,7 @@ CMakeFiles/TemplateUIBundle: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/app.
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/effects/drawings.js
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/gain/drawing.js
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/gain/gain_editor.js
+/Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/gain/visualizer.js
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/patchbay/drawing.js
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/patchbay/patchbay_editor.js
 /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/dist/index.html: /Users/tmatsui1/GitHub/Motherly\ 2/src/ui/public/ui/preset/preset_editor.js
