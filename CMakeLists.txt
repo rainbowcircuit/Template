@@ -9,11 +9,6 @@ project(TemplatePlugin VERSION 0.1.0)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Statically link the MSVC runtime so the shipped plugin doesn't require users to
-# have the Visual C++ Redistributable installed. Without this the binary imports
-# MSVCP140.dll / VCRUNTIME140.dll / VCRUNTIME140_1.dll, which are absent on a clean
-# Windows install, and the DAW's plugin scan fails to load it.
-# Must be set before targets are created (including JUCE's).
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
@@ -28,15 +23,12 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JUCE)
 
-# Plugin configuration
-# NOTE: change COMPANY_NAME / BUNDLE_ID / PLUGIN_MANUFACTURER_CODE / PLUGIN_CODE
-# for every new project built from this template.
 juce_add_plugin(TemplatePlugin
     COMPANY_NAME "Your Company"
     BUNDLE_ID "com.yourcompany.TemplatePlugin"
     PRODUCT_NAME "TemplatePlugin"
-    IS_SYNTH FALSE
-    NEEDS_MIDI_INPUT FALSE
+    IS_SYNTH TRUE
+    NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     PLUGIN_MANUFACTURER_CODE Ycom
@@ -47,9 +39,6 @@ juce_add_plugin(TemplatePlugin
 
 juce_generate_juce_header(TemplatePlugin)
 
-# ------------------------------------------------------------------------------
-# Web UI: bundle lit + three (npm) with esbuild, embed the result as binary data
-# ------------------------------------------------------------------------------
 find_program(NPM_EXECUTABLE npm REQUIRED)
 
 set(TEMPLATE_UI_DIR      "${CMAKE_SOURCE_DIR}/src/ui")
@@ -60,7 +49,6 @@ set(TEMPLATE_UI_NPM_STAMP "${TEMPLATE_UI_DIR}/node_modules/.install-stamp")
 
 file(GLOB_RECURSE TEMPLATE_UI_SOURCES CONFIGURE_DEPENDS "${TEMPLATE_UI_DIR}/public/*")
 
-# Reinstall node_modules whenever package.json/package-lock.json change.
 add_custom_command(
     OUTPUT "${TEMPLATE_UI_NPM_STAMP}"
     COMMAND ${NPM_EXECUTABLE} install
@@ -71,7 +59,6 @@ add_custom_command(
     VERBATIM
 )
 
-# Re-bundle whenever any UI source file (or the build script) changes.
 add_custom_command(
     OUTPUT "${TEMPLATE_UI_HTML}" "${TEMPLATE_UI_BUNDLE_JS}"
     COMMAND ${NPM_EXECUTABLE} run build
@@ -103,6 +90,10 @@ target_sources(TemplatePlugin
         src/params/ParameterList.h
         src/params/PresetLoader.cpp
         src/params/PresetLoader.h
+        src/dsp/Operator.h
+        src/dsp/Sequencer.h
+        src/dsp/Synth.cpp
+        src/dsp/Synth.h
 )
 
 # Preprocessor definitions
@@ -115,8 +106,6 @@ target_compile_definitions(TemplatePlugin
 )
 
 # Link JUCE modules.
-# Add further DSP/math dependencies here (e.g. more juce_dsp usage, or an
-# Eigen FetchContent) as a real project's processing needs grow.
 target_link_libraries(TemplatePlugin
     PRIVATE
         juce::juce_audio_utils

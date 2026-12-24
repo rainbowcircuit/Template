@@ -16,6 +16,9 @@ TemplateAudioProcessor::TemplateAudioProcessor()
 {
     params = std::make_unique<Parameters>(*this);
     presets = std::make_unique<PresetManager>(params->apvts);
+
+    synth.addVoice (new SynthVoice());
+    synth.addSound (new SynthSound());
 }
 
 
@@ -94,6 +97,13 @@ void TemplateAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
     spec.maximumBlockSize = (juce::uint32) samplesPerBlock;
     spec.numChannels = (juce::uint32) getTotalNumOutputChannels();
     gainProcessor.prepare(spec);
+
+    synth.setCurrentPlaybackSampleRate(sampleRate);
+    for (int i = 0; i < synth.getNumVoices(); ++i)
+        if (auto* voice = dynamic_cast<SynthVoice*>(synth.getVoice(i)))
+            voice->prepare(sampleRate);
+
+    sequencer.prepare(sampleRate);
 }
 
 void TemplateAudioProcessor::releaseResources()
@@ -129,6 +139,11 @@ void TemplateAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
     for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i){
         buffer.clear(i, 0, buffer.getNumSamples());
     }
+
+    for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
+        sequencer.process(midiMessages, sample);
+
+    synth.renderNextBlock(buffer, midiMessages, 0, buffer.getNumSamples());
 
     gainProcessor.setGainDecibels(params->gain->getSmooth());
 

@@ -1,6 +1,8 @@
 import { LitElement, html, css } from 'lit';
 import './gain/gain_editor.js';
 import './patchbay/patchbay_editor.js'
+import './step/step_editor.js'
+
 
 class App extends LitElement {
     static properties = {
@@ -54,8 +56,12 @@ class App extends LitElement {
     render(){
         return html`
         <div id="window" style="transform: scale(${this.scale})">
-            <gain-editor class="window"></gain-editor>
-            <patch-bay></patch-bay>
+            <div style="display: flex; flex-direction: column">
+                <step-editor></step-editor>
+                <gain-editor class="window"></gain-editor>
+                <patch-bay></patch-bay>
+
+            </div>
         </div>
         `
     }

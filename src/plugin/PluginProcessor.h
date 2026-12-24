@@ -12,6 +12,8 @@
 #include <juce_dsp/juce_dsp.h>
 #include "../params/Parameters.h"
 #include "../params/PresetLoader.h"
+#include "../dsp/Synth.h"
+#include "../dsp/Sequencer.h"
 
 class Parameters;
 class TemplateAudioProcessor  : public juce::AudioProcessor
@@ -60,6 +62,8 @@ public:
   private:
     //==============================================================================
     juce::dsp::Gain<float> gainProcessor;
+    juce::Synthesiser synth;
+    Sequencer sequencer;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TemplateAudioProcessor)
 };

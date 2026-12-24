@@ -1,0 +1,2 @@
+/usr/bin/ar qc libTemplateUIData.a CMakeFiles/TemplateUIData.dir/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData1.cpp.o CMakeFiles/TemplateUIData.dir/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData2.cpp.o
+/usr/bin/ranlib libTemplateUIData.a

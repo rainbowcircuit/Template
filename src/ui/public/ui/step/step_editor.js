@@ -1,9 +1,47 @@
 import { LitElement, html, css } from 'lit';
+import { drawPitch, drawTone, drawBend, drawRepeat } from './drawing.js';
 import '../components/slider.js'
 
 class StepInstance extends LitElement {
+    static properties = {
+        index: { type: Number },
+    };
+
+    static styles = css`
+        :host {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 10px;
+            gap: 16px;
+            box-sizing: border-box;
+        }
+
+        label {
+            margin: 0;
+            font-size: 12px;
+            font-family: Verdana;
+            color: #696969;
+            text-align: center;
+        }
+
+        .knob-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        template-visualizer {
+            flex: 1;
+            min-height: 0;
+        }
+    `;
+
     constructor() {
         super();
+
+
     }
 
     firstUpdated() {
@@ -11,33 +49,39 @@ class StepInstance extends LitElement {
 
 
     render() {
-        return html` 
-        <div>
-            <div>
+        return html`
+        <div style="padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; background-color: #212121">
+            <div class="knob-row">
                 <label>Pitch</label>
-                <pict-slider></pict-slider>
-                <num-slider></num-slider>
+                <pict-slider .drawing=${drawPitch} 
+                    .drawingAux=${[this.index]}
+                    style="--slider-width: 70px; --slider-height: 40px">
+                </pict-slider>
+                <num-slider style="--numbox-align: center"></num-slider>
             </div>
 
-            <div>
+            <div class="knob-row">
                 <label>Tone</label>
-                <pict-slider></pict-slider>
-                <num-slider></num-slider>
+                <pict-slider .drawing=${drawTone} 
+                .drawingAux=${[this.index]}
+                style="--slider-width: 70px; --slider-height: 65px"></pict-slider>
+                <num-slider style="--numbox-align: center"></num-slider>
             </div>
 
-            <div>
-                <pict-slider></pict-slider>
-                <num-slider></num-slider>
+            <div class="knob-row">
+                <label>Bend</label>
+                <pict-slider .drawing=${drawBend} 
+                .drawingAux=${[this.index]}
+                style="--slider-width: 70px; --slider-height: 35px"></pict-slider>
             </div>
 
-            <div>
-                <pict-slider></pict-slider>
-                <num-slider></num-slider>
-            </div>
+            <div class="knob-row">
+                <label>Repeat</label>
+                <pict-slider .drawing=${drawRepeat} 
+                                .drawingAux=${[this.index]}
 
-            <div>
-                <pict-slider></pict-slider>
-                <num-slider></num-slider>
+                style="--slider-width: 70px; --slider-height: 25px"></pict-slider>
+                <num-slider style="--numbox-align: center"></num-slider>
             </div>
         </div>
         `
@@ -48,23 +92,25 @@ customElements.define("step-instance", StepInstance);
 
 class StepEditor extends LitElement
 {
+    static numSteps = 8;
+
     constructor(){
         super();
     }
 
     firstUpdated(){
+
     }
 
 
     render(){
         return html`
         <div>
-            <step-instance></step-instance>
-            <step-instance></step-instance>
-            <step-instance></step-instance>
-            <step-instance></step-instance>
-            <step-instance></step-instance>
-            <step-instance></step-instance>
+            <div style="display: flex">
+                ${Array.from({ length: StepEditor.numSteps }, (_, i) => html`
+                    <step-instance .index=${i}></step-instance>
+                `)}
+            </div>
         </div>
         `
     }

@@ -1,0 +1,48 @@
+{
+  "Name": "TemplatePlugin",
+  "Version": "0.1.0",
+  "Factory Info": {
+    "Vendor": "Your Company",
+    "URL": "",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "ABCDEF019182FAEB59636F6D546D706C",
+      "Category": "Audio Module Class",
+      "Name": "TemplatePlugin",
+      "Vendor": "Your Company",
+      "Version": "0.1.0",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Synth",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+    {
+      "CID": "ABCDEF011234ABCD59636F6D546D706C",
+      "Category": "Component Controller Class",
+      "Name": "TemplatePlugin",
+      "Vendor": "Your Company",
+      "Version": "0.1.0",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Synth",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}
