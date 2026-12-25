@@ -53,7 +53,7 @@ export class GainEditor extends LitElement {
         this.gainSlider = getSliderState("gain");
         this.onGainChange = () => { this.gainNorm = this.gainSlider.getNormalisedValue(); };
         this.onGainChange();
-        this.gainSlider.valueChangedEvent.addListener(this.onGainChange);
+        this.gainSlider.valueChangedEvent.addListener(this.onGainChange);        
     }
 
     disconnectedCallback() {

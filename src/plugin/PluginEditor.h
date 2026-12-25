@@ -6,7 +6,7 @@
 #include <juce_gui_extra/juce_gui_extra.h>
 //==============================================================================
 
-class TemplateAudioProcessorEditor  : public juce::AudioProcessorEditor
+class TemplateAudioProcessorEditor  : public juce::AudioProcessorEditor, juce::Timer
 {
 public:
     TemplateAudioProcessorEditor (TemplateAudioProcessor&);
@@ -14,6 +14,8 @@ public:
 
     void paint (juce::Graphics&) override;
     void resized() override;
+
+    void timerCallback() override;
 
 private:
     TemplateAudioProcessor& audioProcessor;

@@ -57,8 +57,8 @@ class App extends LitElement {
         return html`
         <div id="window" style="transform: scale(${this.scale})">
             <div style="display: flex; flex-direction: column">
-                <step-editor></step-editor>
                 <gain-editor class="window"></gain-editor>
+                <step-editor></step-editor>
                 <patch-bay></patch-bay>
 
             </div>

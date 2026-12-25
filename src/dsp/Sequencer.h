@@ -22,7 +22,7 @@ public:
             return;
 
         phase += angle;
-        phase -= std::floor(phase);
+        if (phase >= 1.0f) phase -= 1.0f;
 
         bool gate = phase < swing;
         bool rising = gate && !lastGate;

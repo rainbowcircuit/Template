@@ -66,7 +66,7 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
     switch (hash)
     {
         case 0x2c834af8:  numBytes = 924; return index_html;
-        case 0x307c5988:  numBytes = 614184; return app_bundle_js;
+        case 0x307c5988:  numBytes = 614503; return app_bundle_js;
         default: break;
     }
 

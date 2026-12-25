@@ -59,6 +59,8 @@ public:
     std::unique_ptr<Parameters> params;
     std::unique_ptr<PresetManager> presets;
 
+    std::atomic<int> stepIndex { 0 };
+
   private:
     //==============================================================================
     juce::dsp::Gain<float> gainProcessor;

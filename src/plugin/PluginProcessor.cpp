@@ -144,6 +144,8 @@ void TemplateAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
         if (auto* voice = dynamic_cast<SynthVoice*>(synth.getVoice(0))){
             voice->setAttributes(stepPitches, stepTones, stepBends, stepRepeats,
                                 S(modeIndex), S(tension), S(inharmonicity), S(position));
+
+            stepIndex.store(voice->getStepIndex());
         }
     
     #undef STEPS
@@ -159,8 +161,9 @@ for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
 }
 
     sequencer.setTempo(80.0);
-    for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
+    for (int sample = 0; sample < buffer.getNumSamples(); ++sample){
         sequencer.process(midiMessages, sample);
+    }
 
     synth.renderNextBlock(buffer, midiMessages, 0, buffer.getNumSamples());
 
@@ -168,6 +171,7 @@ for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
 
     juce::dsp::AudioBlock<float> block(buffer);
     gainProcessor.process(juce::dsp::ProcessContextReplacing<float>(block));
+
 }
 
 //==============================================================================

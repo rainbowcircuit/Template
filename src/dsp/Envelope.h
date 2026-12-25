@@ -66,7 +66,7 @@ private:
     }
 
     double sampleRate = 48000.0;
-    float decayMs = 200.0f, coeff = 0.0f, envelope = 0.0f;
+    float decayMs = 500.0f, coeff = 0.0f, envelope = 0.0f;
     juce::SmoothedValue<float> suppression{1.0f};
 
     bool isRepeatActive = false;

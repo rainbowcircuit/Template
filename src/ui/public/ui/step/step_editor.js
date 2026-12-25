@@ -5,6 +5,7 @@ import '../components/slider.js'
 class StepInstance extends LitElement {
     static properties = {
         index: { type: Number },
+        active: { type: Boolean },
     };
 
     static styles = css`
@@ -47,10 +48,9 @@ class StepInstance extends LitElement {
     firstUpdated() {
     }
 
-
     render() {
         return html`
-        <div style="padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; background-color: #212121">
+        <div style="padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; background-color: ${this.active ? '#333333' : '#212121'}">
             <div class="knob-row">
                 <label>Pitch</label>
                 <pict-slider .drawing=${drawPitch} 
@@ -94,21 +94,35 @@ class StepEditor extends LitElement
 {
     static numSteps = 8;
 
+    static properties = {
+        currentStep: { state: true }
+    }
+
     constructor(){
         super();
+        this.currentStep = 0;
     }
 
     firstUpdated(){
 
     }
 
+    connectedCallback() {
+        super.connectedCallback();
+        if (window.__JUCE__) {
+            window.__JUCE__.backend.addEventListener("stepIndex", (value) => {
+                const { stepIndex = 0 } = JSON.parse(value);
+                this.currentStep = stepIndex;
+            });
+        }
+    }
 
     render(){
         return html`
         <div>
             <div style="display: flex">
                 ${Array.from({ length: StepEditor.numSteps }, (_, i) => html`
-                    <step-instance .index=${i}></step-instance>
+                    <step-instance .index=${i} .active=${i === this.currentStep}></step-instance>
                 `)}
             </div>
         </div>

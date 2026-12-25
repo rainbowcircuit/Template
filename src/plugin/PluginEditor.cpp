@@ -128,6 +128,7 @@ TemplateAudioProcessorEditor::TemplateAudioProcessorEditor(TemplateAudioProcesso
 
     setSize((int)width * 0.875f, (int)width * 0.875f / 2);
 
+    startTimerHz(30);
 #define X(id, ...) id##Attachment.sendInitialUpdate();
     TEMPLATE_ALL_SCALAR_PARAMS(X)
 #undef X
@@ -194,4 +195,14 @@ auto TemplateAudioProcessorEditor::getResource(const juce::String& url) -> std::
     }
 
     return std::nullopt;
+}
+
+void TemplateAudioProcessorEditor::timerCallback()
+{
+    if (webview == nullptr)
+        return;
+
+    auto *payload = new juce::DynamicObject();
+    payload->setProperty("stepIndex", audioProcessor.stepIndex.load());
+    webview->emitEventIfBrowserIsVisible("stepIndex", juce::JSON::toString(juce::var(payload)));
 }
