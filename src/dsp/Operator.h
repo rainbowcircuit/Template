@@ -19,8 +19,8 @@ public:
         phase = 0.0f, feedback = 0.0f;
     }
 
-    float getSineTable(float index) const {
-
+    float getSineTable(float index) const 
+    {
         index = std::fmod(index, (float) tableSize);
         if (index < 0.0f) index += (float) tableSize;
 
@@ -36,24 +36,22 @@ public:
         angle = (float) (freqInHz / sampleRate);
     }
 
-    float process(float m){
+    float process(float mod)
+    {
         float y = 0.0f;
 
         switch(mode){
             case 0:
             {
-                // accumulate
-                phase += angle + m;
-                phase -= std::floor(phase);
-
-                float sample = getSineTable(phase * (float)tableSize);
-                y = std::tanh(sample * 4.0f); // to be changed lated
+                phase += angle + mod;
+                if (phase >= 1.0f) phase -= 1.0f;
+                y = getSineTable(phase * (float)tableSize);
 
                 break;
             }
             case 1:
             {
-                phase += angle + m + feedback * feedbackAmount;
+                phase += angle + mod + feedback * feedbackAmount;
                 phase -= std::floor(phase);
 
                 float sample = getSineTable(phase * (float)tableSize);

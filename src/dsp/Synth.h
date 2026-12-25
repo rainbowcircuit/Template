@@ -23,7 +23,9 @@ public:
 
     void renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int startSample, int numSamples) override;
 
-    void processRouting();
+    void setAttributes(std::array<float, 8> stepPitches, std::array<float, 8> stepTones, 
+                       std::array<float, 8> stepBends, std::array<float, 8> stepRepeats, 
+                       int mode, float tension, float inharmonicity, float position);
 
 private:
     std::array<Operator, 3> ops;
@@ -33,7 +35,6 @@ private:
     std::array<float, 8> stepPitches, stepTones, stepBends, stepRepeats;
     int mode0to1 = 0;
     float pitch0to1 = 0.0f, tone0to1 = 0.0f, bend0to1 = 0.0f, repeat0to1 = 0.0f;
-
     float tension0to1 = 0.5f, inharm0to1 = 0.5f, position0to1 = 0.5f;
     float op1Lvl0to1 = 0.0f, op2Lvl0to1 = 0.0f, op3Lvl0to1 = 0.0f, noiseLvl0to1 = 0.0f, noiseFreq0to1 = 0.0f;
 

@@ -43,7 +43,7 @@ public:
 private:
     void updateAngle()
     {
-        const double stepsPerSecond = (tempo / 60.0) * 4.0;
+        const double stepsPerSecond = (tempo / 60.0) * 2.0;
         angle = (float) (stepsPerSecond / sampleRate);
     }
 
@@ -52,5 +52,5 @@ private:
 
     bool isEnabled = true, lastGate = false;
     int baseNote = 64, noteNumber = numSteps - 1;
-    float swing = 0.5f, phase = 0.0f, angle = 0.0f;
+    float swing = 0.65f, phase = 0.0f, angle = 0.0f;
 };

@@ -23,7 +23,31 @@ public:
         suppression.setTargetValue(shouldSuppress ? 0.0f : 1.0f);
     }
 
-    void trigger() noexcept { envelope = 1.0f; }
+    void trigger() noexcept { 
+        envelope = 1.0f;
+        if (repeat > 1){
+            isRepeatActive = true;
+        }
+    }
+
+    void repeatTrigger()
+    {
+        if (!isRepeatActive) return;
+
+        float repeatInHertz = 4.0f * repeat; // for now
+        phase += repeatInHertz / (float) sampleRate;
+        
+        if(phase >= 1.0f)
+        {
+            phase -= 1.0f;
+            envelope = 1.0f;
+            if (++currentRepeatCount >= repeat) {
+                isRepeatActive = false;
+            }
+        }
+    }
+
+    void setRepeat(int repeat) { this->repeat = repeat; }
 
     float process() noexcept
     {
@@ -44,4 +68,8 @@ private:
     double sampleRate = 48000.0;
     float decayMs = 200.0f, coeff = 0.0f, envelope = 0.0f;
     juce::SmoothedValue<float> suppression{1.0f};
+
+    bool isRepeatActive = false;
+    float phase = 0.0f, prevPhase = 0.0f;
+    int currentRepeatCount = 0, repeat = 1;
 };

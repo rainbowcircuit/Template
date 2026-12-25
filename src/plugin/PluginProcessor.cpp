@@ -130,16 +130,35 @@ bool TemplateAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts)
 }
 #endif
 
-void TemplateAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
+void TemplateAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce::MidiBuffer &midiMessages){
+
+    #define S(id) params->id->getSmooth()
+    #define STEPS(name) { S(step1##name), S(step2##name), S(step3##name), S(step4##name), \
+                          S(step5##name), S(step6##name), S(step7##name), S(step8##name) }
+
+        std::array<float, 8> stepPitches = STEPS(Pitch);
+        std::array<float, 8> stepTones = STEPS(Tone);
+        std::array<float, 8> stepBends = STEPS(Bend);
+        std::array<float, 8> stepRepeats = STEPS(Repeat);
+
+        if (auto* voice = dynamic_cast<SynthVoice*>(synth.getVoice(0))){
+            voice->setAttributes(stepPitches, stepTones, stepBends, stepRepeats,
+                                S(modeIndex), S(tension), S(inharmonicity), S(position));
+        }
+    
+    #undef STEPS
+    #undef S
+
+juce::ScopedNoDenormals noDenormals;
+auto totalNumInputChannels = getTotalNumInputChannels();
+auto totalNumOutputChannels = getTotalNumOutputChannels();
+
+for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
 {
-    juce::ScopedNoDenormals noDenormals;
-    auto totalNumInputChannels  = getTotalNumInputChannels();
-    auto totalNumOutputChannels = getTotalNumOutputChannels();
+    buffer.clear(i, 0, buffer.getNumSamples());
+}
 
-    for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i){
-        buffer.clear(i, 0, buffer.getNumSamples());
-    }
-
+    sequencer.setTempo(80.0);
     for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
         sequencer.process(midiMessages, sample);
 
