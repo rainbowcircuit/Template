@@ -73,9 +73,8 @@ public:
                 rmPhase += angle;
                 if (rmPhase >= 1.0f) rmPhase = 0.0f;
 
-                float rmFreqInHz = (angle * sampleRate) * 2.25;
-                 float rmSample = getSineTable(rmPhase * (float)tableSize);
-                rmSample = sah.process(rmSample, rmFreqInHz);
+                float rmSample = getSineTable(rmPhase * (float)tableSize);
+                rmSample = sah.process(rmSample, (float)(sampleRate / 4));
 
                 float sample = getSineTable(phase * (float)tableSize);
                 y = sample * rmSample;

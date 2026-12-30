@@ -71,5 +71,5 @@ private:
 
     bool isRepeatActive = false;
     float phase = 0.0f, prevPhase = 0.0f;
-    int currentRepeatCount = 0, repeat = 1;
+    int repeat = 1, currentRepeatCount = 0;
 };

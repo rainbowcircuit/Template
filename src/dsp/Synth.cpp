@@ -79,6 +79,7 @@ void SynthVoice::renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int st
     if (!isVoiceActive())
         return;
 
+    
     for (int sample = 0; sample < numSamples; ++sample)
     {
         const float envelope = env.process();
@@ -94,11 +95,28 @@ void SynthVoice::renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int st
         ops[2].setFreqInHz(freqInHz);
 
         float tone = 0.125f + stepTones[stepIndex] * 1.0f; // this should be tuned later
-        float op3 = ops[2].process(0.0f) * envelope;
-        float op2 = ops[1].process(op3 * tone) * envelope;
-        float op1 = ops[0].process(op2 * tone) * envelope;
 
-        const float output = op1;
+        // op3
+        auto g2 = getGain(2);
+        float op2Input = lastOp0 * g2[0] + lastOp1 * g2[1] + lastOp2 * g2[2] + lastNoise * g2[3];
+        float op2 = ops[2].process(op2Input) * envelope;
+
+        // op2
+        auto g1 = getGain(1);
+        float op1Input = lastOp0 * g1[0] + lastOp1 * g1[1] + lastOp2 * g1[2] + lastNoise * g1[3];
+        float op1 = ops[1].process(op1Input) * envelope;
+
+        // op1
+        auto g0 = getGain(0);
+        float op0Input = lastOp0 * g0[0] + lastOp1 * g0[1] + lastOp2 * g0[2] + lastNoise * g0[3];
+        float op0 = ops[0].process(op0Input) * envelope;
+
+        auto gOut = getGain(3);
+        float output = lastOp0 * gOut[0] + lastOp1 * gOut[1] + lastOp2 * gOut[2] + lastNoise * gOut[3];
+
+        // update unit delays
+        lastOp2 = op2, lastOp1 = op1, lastOp0 = op0;
+
         for (int channel = 0; channel < outputBuffer.getNumChannels(); ++channel)
             outputBuffer.addSample (channel, startSample + sample, output);
 
