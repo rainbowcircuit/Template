@@ -35807,6 +35807,7 @@ CMakeFiles/TemplatePlugin.dir/src/dsp/Synth.cpp.o
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h
  /Users/tmatsui1/GitHub/Motherly 2/build/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h
+ /Users/tmatsui1/GitHub/Motherly 2/src/dsp/DSP.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Envelope.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Operator.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Synth.h
@@ -37465,6 +37466,7 @@ CMakeFiles/TemplatePlugin.dir/src/params/Parameters.cpp.o
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h
  /Users/tmatsui1/GitHub/Motherly 2/build/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h
+ /Users/tmatsui1/GitHub/Motherly 2/src/dsp/DSP.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Envelope.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Operator.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Sequencer.h
@@ -40785,6 +40787,7 @@ CMakeFiles/TemplatePlugin.dir/src/plugin/PluginEditor.cpp.o
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h
  /Users/tmatsui1/GitHub/Motherly 2/build/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h
+ /Users/tmatsui1/GitHub/Motherly 2/src/dsp/DSP.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Envelope.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Operator.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Sequencer.h
@@ -42450,6 +42453,7 @@ CMakeFiles/TemplatePlugin.dir/src/plugin/PluginProcessor.cpp.o
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h
  /Users/tmatsui1/GitHub/Motherly 2/build/_deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h
  /Users/tmatsui1/GitHub/Motherly 2/build/juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h
+ /Users/tmatsui1/GitHub/Motherly 2/src/dsp/DSP.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Envelope.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Operator.h
  /Users/tmatsui1/GitHub/Motherly 2/src/dsp/Sequencer.h

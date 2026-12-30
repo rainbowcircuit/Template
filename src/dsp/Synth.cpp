@@ -93,7 +93,7 @@ void SynthVoice::renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int st
         ops[1].setFreqInHz(freqInHz);
         ops[2].setFreqInHz(freqInHz);
 
-        float tone = 1.0f + stepTones[stepIndex] * 1.0f; // this should be tuned later
+        float tone = 0.125f + stepTones[stepIndex] * 1.0f; // this should be tuned later
         float op3 = ops[2].process(0.0f) * envelope;
         float op2 = ops[1].process(op3 * tone) * envelope;
         float op1 = ops[0].process(op2 * tone) * envelope;

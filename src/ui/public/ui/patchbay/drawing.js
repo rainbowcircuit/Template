@@ -1,16 +1,17 @@
 const lerp = (a, b, t) => a * (1 - t) + b * t;
 
-const drawCableEnd = (ctx, x, y, r) => {
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-}
 
 export const drawCableInstance = (ctx, fromX, fromY, toX, toY, s, offsetX = 0, offsetY = 0, endRadius = 3) => {
     ctx.fillStyle = 'white';
     ctx.strokeStyle = 'white';
     ctx.lineWidth = 4 * s;
     ctx.lineCap = 'round';
+
+    const drawCableEnd = (ctx, x, y, r) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+    }
 
     // cable start
     drawCableEnd(ctx, fromX, fromY, 4 * s);

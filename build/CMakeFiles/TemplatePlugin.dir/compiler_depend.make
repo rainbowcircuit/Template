@@ -35788,6 +35788,7 @@ CMakeFiles/TemplatePlugin.dir/src/dsp/Synth.cpp.o: /Users/tmatsui1/GitHub/Mother
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h \
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h \
   juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/DSP.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Synth.h
@@ -37445,6 +37446,7 @@ CMakeFiles/TemplatePlugin.dir/src/params/Parameters.cpp.o: /Users/tmatsui1/GitHu
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h \
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h \
   juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/DSP.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Sequencer.h \
@@ -40763,6 +40765,7 @@ CMakeFiles/TemplatePlugin.dir/src/plugin/PluginEditor.cpp.o: /Users/tmatsui1/Git
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h \
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h \
   juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/DSP.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Sequencer.h \
@@ -42427,6 +42430,7 @@ CMakeFiles/TemplatePlugin.dir/src/plugin/PluginProcessor.cpp.o: /Users/tmatsui1/
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h \
   _deps/juce-src/modules/juce_gui_extra/misc/juce_WebControlRelays.h \
   juce_binarydata_TemplateUIData/JuceLibraryCode/BinaryData.h \
+  /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/DSP.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Envelope.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Operator.h \
   /Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/Sequencer.h \
@@ -42948,6 +42952,8 @@ _deps/juce-src/modules/juce_gui_basics/accessibility/juce_AccessibilityHandler.c
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLIOCommandQueue.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLHeap.h:
+
+/Users/tmatsui1/GitHub/Motherly\ 2/src/dsp/DSP.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLGPUAddress.h:
 

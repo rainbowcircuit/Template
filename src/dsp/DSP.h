@@ -4,7 +4,7 @@
 class SVF
 {
 public:
-    void prepareToPlay(float sampleRate)
+    void prepare(float sampleRate)
     {
         this->sampleRate = sampleRate;
         reset();
@@ -17,12 +17,6 @@ public:
         a1 = 1.0f / (1.0f + g * (g + k));
         a2 = g * a1;
         a3 = g * a2;
-    }
-
-    void reset()
-    {
-        g = 0.0f, k = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
-        z1 = 0.0f, z2 = 0.0f;
     }
 
     float processSample(float x, float shape) noexcept // shape crossfade 0 ~ 1
@@ -45,14 +39,32 @@ public:
     }
 
 private:
+    void reset()
+    {
+        g = 0.0f, k = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+        z1 = 0.0f, z2 = 0.0f;
+    }
+
     double sampleRate = 48000.0;
     float g = 0.0f, k = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f, z1 = 0.0f, z2 = 0.0f;
 };
 
 struct SAH 
 {
-    void process(float input, float trig){}
-    void reset(){}
+    void prepare(double sampleRate) { this->sampleRate = sampleRate; }
 
-    float input, prevGate;
+    float process(float input, float rateInHz){
+        float y = prevInput, incr = rateInHz / sampleRate;
+        phase += incr;
+        if (phase >= 1.0f) phase -= 1.0f;
+        bool trig = phase < prevPhase;
+
+        if (trig) y = input;
+        prevPhase = phase;
+
+        return y;
+    }
+
+    double sampleRate;
+    float prevInput = 0.0f, phase = 0.0f, prevPhase = 0.0f;
 };

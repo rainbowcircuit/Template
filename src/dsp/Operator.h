@@ -1,11 +1,12 @@
 #pragma once
 #include <JuceHeader.h>
 #include <cmath>
+#include "DSP.h"
 
 class Operator {
 public:
-    void prepare(double newSampleRate){
-        sampleRate = newSampleRate;
+    void prepare(double sampleRate){
+        this->sampleRate = sampleRate;
 
         // fill table with one full sine cycle
         const float pi = juce::MathConstants<float>::pi;
@@ -13,6 +14,9 @@ public:
         {
             table[(size_t) i] = std::sin(2.0f * pi * (float) i / (float) tableSize);
         }
+
+        sah.prepare(sampleRate);
+        bpf.prepare(sampleRate);
     }
 
     void reset(){
@@ -52,22 +56,34 @@ public:
             case 1:
             {
                 phase += angle + mod + feedback * feedbackAmount;
-                phase -= std::floor(phase);
+                if (phase >= 1.0f) phase -= 1.0f;
 
                 float sample = getSineTable(phase * (float)tableSize);
-                sample = std::tanh(sample * 4.0f);
-                feedback = sample;
+                bpf.setCoefficients(angle * sampleRate, 0.707);
+                feedback = bpf.processSample(sample, 0.5);
                 y = sample;
 
                 break;
             }
 
             case 2:
-                // add some more;
+                phase += angle + mod;
+                if (phase >= 1.0f) phase -= 1.0f;
+
+                rmPhase += angle;
+                if (rmPhase >= 1.0f) rmPhase = 0.0f;
+
+                float rmFreqInHz = (angle * sampleRate) * 2.25;
+                 float rmSample = getSineTable(rmPhase * (float)tableSize);
+                rmSample = sah.process(rmSample, rmFreqInHz);
+
+                float sample = getSineTable(phase * (float)tableSize);
+                y = sample * rmSample;
+
                 break;
 
-            default:
-                break;
+           // default:
+           //     break;
         }
 
         return y;
@@ -77,7 +93,9 @@ private:
     double sampleRate = 48000.0;
     static constexpr int tableSize = 1024;
     std::array<float, tableSize> table {};
-    int mode = 0;
-    float phase = 0.0f, angle = 0.0f, feedback = 0.0f;
+    int mode = 2;
+    float phase = 0.0f, angle = 0.0f, feedback = 0.0f, rmPhase;
     float feedbackAmount = 0.0f, releaseMs = 0.0f;
+    SAH sah;
+    SVF bpf;
 };
