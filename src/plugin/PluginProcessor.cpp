@@ -143,7 +143,8 @@ void TemplateAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
         if (auto* voice = dynamic_cast<SynthVoice*>(synth.getVoice(0))){
             voice->setAttributes(stepPitches, stepTones, stepBends, stepRepeats,
-                                S(modeIndex), S(tension), S(inharmonicity), S(position));
+                                S(modeIndex), S(tension), S(inharmonicity), S(position), 
+                                S(algorithmIndex), S(op0Level), S(op1Level), S(op2Level));
 
             stepIndex.store(voice->getStepIndex());
         }

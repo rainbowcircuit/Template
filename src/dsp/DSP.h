@@ -59,7 +59,7 @@ struct SAH
         if (phase >= 1.0f) phase -= 1.0f;
         bool trig = phase < prevPhase;
 
-        if (trig) y = input;
+        if (trig) y = prevInput = input;
         prevPhase = phase;
 
         return y;

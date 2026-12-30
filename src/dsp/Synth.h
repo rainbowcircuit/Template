@@ -23,9 +23,10 @@ public:
 
     void setAttributes(std::array<float, 8> stepPitches, std::array<float, 8> stepTones,
                        std::array<float, 8> stepBends, std::array<float, 8> stepRepeats,
-                       int mode, float tension, float inharmonicity, float position);
+                       int modeIndex, float tension, float inharmonicity, float position,
+                       int algorithmIndex, float op0LevelInDb, float op1LevelInDb, float op2LevelInDb);
 
-    void renderNextBlock (juce::AudioBuffer<float> &outputBuffer, int startSample, int numSamples) override;
+    void renderNextBlock(juce::AudioBuffer<float> &outputBuffer, int startSample, int numSamples) override;
     int getStepIndex() { return stepIndex; }
 
 private:
@@ -34,7 +35,7 @@ private:
             std::array<std::array<float, 4>, 10> gain = opSel == 0 ? op1AlgGain : opSel == 1 ? op2AlgGain
                                                 : opSel == 2   ? op3AlgGain : outputAlgGain;
 
-            int algorithmIndex = (int)algorithm0to1 * 10;
+            int algorithmIndex = juce::roundToInt(algorithm0to1 * 9.0f);
             return gain[algorithmIndex];
         }
 
@@ -43,13 +44,13 @@ private:
     int stepIndex = 0;
 
     std::array<float, 8> stepPitches, stepTones, stepBends, stepRepeats;
-    int mode0to1 = 0;
+    float mode0to1 = 0.0f;
     float pitch0to1 = 0.0f, tone0to1 = 0.0f, bend0to1 = 0.0f, repeat0to1 = 0.0f;
     float tension0to1 = 0.5f, inharm0to1 = 0.5f, position0to1 = 0.5f, algorithm0to1 = 0;
-    float op1Lvl0to1 = 0.0f, op2Lvl0to1 = 0.0f, op3Lvl0to1 = 0.0f, noiseLvl0to1 = 0.0f, noiseFreq0to1 = 0.0f;
+    float op0Level0to1 = 0.0f, op1Level0to1 = 0.0f, op2Level0to1 = 0.0f, noiseLevel0to1 = 0.0f, noiseFreq0to1 = 0.0f;
 
     float level = 0.0f;
-    float lastOp0 = 0.0f, lastOp1 = 0.0f, lastOp2 = 0.0f, lastNoise = 0.0f;
+    std::array<float, 4> lastOp = { 0.0f, 0.0f, 0.0f, 0.0f }; // 4 is noise
 
     static constexpr std::array<std::array<float, 4>, 10> op3AlgGain =
         {{

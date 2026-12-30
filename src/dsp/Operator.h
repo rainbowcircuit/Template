@@ -35,15 +35,13 @@ public:
         return table[(size_t) indexA] + frac * (table[(size_t) indexB] - table[(size_t) indexA]);
     }
 
-    void setFreqInHz(float freqInHz)
-    {
-        angle = (float) (freqInHz / sampleRate);
-    }
+    void setFreqInHz(float freqInHz) { angle = (float) (freqInHz / sampleRate); }
+
+    void setMode(int mode) { this->mode = mode; }
 
     float process(float mod)
     {
         float y = 0.0f;
-
         switch(mode){
             case 0:
             {
@@ -84,7 +82,6 @@ public:
            // default:
            //     break;
         }
-
         return y;
     }
 
@@ -93,7 +90,7 @@ private:
     static constexpr int tableSize = 1024;
     std::array<float, tableSize> table {};
     int mode = 2;
-    float phase = 0.0f, angle = 0.0f, feedback = 0.0f, rmPhase;
+    float phase = 0.0f, angle = 0.0f, feedback = 0.0f, rmPhase = 0.0f;
     float feedbackAmount = 0.0f, releaseMs = 0.0f;
     SAH sah;
     SVF bpf;
